@@ -1,0 +1,258 @@
+<style>
+  #hud-top {
+    position: absolute;
+    inset: 0;
+  }
+  .hud-lvl {
+    position: absolute;
+    left: 500px;
+    width: 380px;
+    text-align: right;
+    top: 292px;
+    font-family: var(--f-pix2);
+    font-weight: 400;
+    font-size: 40px;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  #hud-xp {
+    position: absolute;
+    left: 684px;
+    top: 348px;
+    width: 196px;
+    height: 30px;
+    border: 3px solid var(--amber);
+    border-radius: 4px;
+    padding: 3px;
+  }
+  #hud-xpf {
+    width: 100%;
+    height: 100%;
+    background: var(--amber);
+    transform-origin: 0 50%;
+  }
+  #hud-panel {
+    position: absolute;
+    left: 36px;
+    top: 1252px;
+    width: 1008px;
+    height: 268px;
+    background: var(--panel);
+    border: 3px solid var(--line);
+    border-radius: 14px;
+  }
+  #hud-mascot {
+    position: absolute;
+    left: 66px;
+    top: 1268px;
+    width: 192px;
+    height: 240px;
+  }
+  .hud-character {
+    position: absolute;
+    inset: 0;
+  }
+  .hud-say {
+    --accent: var(--cyan);
+    position: absolute;
+    left: 300px;
+    top: 940px;
+    width: 580px;
+    min-height: 124px;
+    padding: 14px 22px 16px;
+    border: 3px solid var(--accent);
+    border-radius: 10px;
+    background: #06080b;
+    font-family: var(--f-mono);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+  .hud-say::before {
+    content: "";
+    position: absolute;
+    left: -17px;
+    top: 40px;
+    width: 26px;
+    height: 26px;
+    background: #06080b;
+    border-left: 3px solid var(--accent);
+    border-bottom: 3px solid var(--accent);
+    transform: rotate(45deg);
+  }
+  .hud-say-wtr {
+    left: 262px;
+    top: 1000px;
+    width: max-content;
+    max-width: 610px;
+    min-height: 0;
+    padding: 5px 16px 10px;
+    font-size: 30px;
+  }
+  .hud-say-wtr::before {
+    left: -10px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+  }
+  .hud-ach {
+    position: absolute;
+    left: 120px;
+    top: 345px;
+    width: 760px;
+    height: 60px;
+    border: 4px solid var(--amber);
+    border-radius: 10px;
+    background: #171003;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    white-space: nowrap;
+  }
+  .hud-ach::before {
+    content: "★";
+    font-family: var(--f-pix);
+    font-size: 26px;
+    color: var(--amber);
+  }
+  .hud-ach-t {
+    flex: 1;
+    font-family: var(--f-pix2);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    padding-bottom: 6px;
+    color: var(--cream);
+  }
+  .hud-ach-x {
+    font-family: var(--f-pix);
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--green);
+  }
+  #hud-scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 4px);
+  }
+  #hud-vig {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.5) 100%);
+  }
+</style>
+
+<div id="hud-top">
+  {{LEVELS}}
+  <div id="hud-xp"><div id="hud-xpf"></div></div>
+</div>
+
+<div id="hud-all">
+  <div id="hud-panel"></div>
+  <div id="hud-mascot"><div id="hud-bob">{{MASCOTS}}</div></div>
+  {{SAYS}}
+</div>
+
+<!-- Plansze „misja zaliczona” -->
+{{ACHS}}
+
+<!-- Linie kineskopu i winieta na wierzchu -->
+<div id="hud-scan" data-layout-ignore></div>
+<div id="hud-vig" data-layout-ignore></div>
+
+<script>
+  const D = {{HUDDATA}};
+  const TOTAL = D.total;
+  const EYES = ["neutral", "happy", "smug", "wow", "flat", "wink"];
+  const MOUTH = { neutral: "smile", happy: "smile", smug: "smirk", wow: "o", flat: "flat", wink: "smirk" };
+  const POSTACIE = D.postacie;
+  const character = (kto) => q("#hud-" + kto + "-sprite");
+  gsap.set(qa(".hud-eyes, .hud-mouth, .hud-say, .hud-ach, .hud-lvl, .hud-character"), { opacity: 0 });
+  gsap.set(q("#hud-xpf"), { scaleX: 0 });
+  if (!D.ev.some((e) => e.k === "ach")) gsap.set(q("#hud-xp"), { opacity: 0 });
+  for (const [a, b] of D.ukryj) {
+    tl.set(q("#hud-all"), { opacity: 0 }, a);
+    tl.set(q("#hud-all"), { opacity: 1 }, b);
+  }
+
+  const face = (kto, name, t) => {
+    const prefix = "#hud-" + kto;
+    tl.set(EYES.map((e) => q(prefix + "-eyes-" + e)), { opacity: 0 }, t);
+    tl.set(q(prefix + "-eyes-" + name), { opacity: 1 }, t);
+    tl.set(["smile", "smirk", "o", "flat"].map((m) => q(prefix + "-mouth-" + m)), { opacity: 0 }, t);
+    tl.set(q(prefix + "-mouth-" + MOUTH[name]), { opacity: 1 }, t);
+  };
+  for (const kto of POSTACIE) {
+    const prefix = "#hud-" + kto;
+    const can = q(prefix + "-sprite");
+    can.appendChild(q(prefix + "-mouth-open"));
+    can.appendChild(q(prefix + "-eyes-blink"));
+    face(kto, "neutral", 0);
+    for (let t = 2.3; t < TOTAL; t += 3.7) {
+      tl.set(q(prefix + "-eyes-blink"), { opacity: 1 }, t);
+      tl.set(q(prefix + "-eyes-blink"), { opacity: 0 }, t + 0.11);
+    }
+  }
+
+  // Zmiana postaci w wybranej klatce.
+  let previous = null;
+  for (const [t, kto] of D.switches) {
+    if (previous !== null) {
+      tl.fromTo(character(kto), { scale: 1.15 }, { scale: 1, duration: 0.24, ease: "steps(4)", immediateRender: false }, t);
+    }
+    if (previous !== null) tl.set(character(previous), { opacity: 0 }, t);
+    tl.set(character(kto), { opacity: 1 }, t);
+    previous = kto;
+  }
+  tl.fromTo(q("#hud-bob"), { y: 0 }, { y: -8, duration: 1.15, ease: "sine.inOut", yoyo: true, repeat: Math.floor(TOTAL / 1.15) }, 0);
+  for (const [selector, windows] of Object.entries(D.mowa)) {
+    for (const [start, end] of windows) {
+      tl.set(q(selector), { opacity: 1 }, start);
+      tl.set(q(selector), { opacity: 0 }, end);
+    }
+  }
+
+  let level = null;
+  for (const [t, index] of D.levels) {
+    if (level !== null) tl.set(level, { opacity: 0 }, t);
+    level = q("#hud-lvl" + index);
+    tl.set(level, { opacity: 1 }, t);
+    tl.fromTo(level, { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "steps(4)", transformOrigin: "100% 50%", immediateRender: false }, t);
+  }
+
+  // zdarzenia ze scen: dymki, miny, misje
+  let xp = 0;
+  for (const e of D.ev) {
+    const mascot = q("#hud-" + e.postac + "-sprite");
+    if (e.k === "face" || e.k === "say") face(e.postac, e.face, e.t);
+    if (e.k === "say" || e.k === "wtr") {
+      const id = "#hud-say-" + e.i;
+      tl.fromTo(id, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.16, ease: "steps(3)" }, e.t);
+      const el = q("#hud-sayt-" + e.i);
+      const cs = [];
+      for (const ch of el.textContent) {
+        const s = document.createElement("span");
+        s.textContent = ch;
+        cs.push(s);
+      }
+      el.textContent = "";
+      cs.forEach((s) => el.appendChild(s));
+      tl.fromTo(cs, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: Math.min(0.03, 0.9 / cs.length), ease: "none" }, e.t + 0.1);
+      tl.to(id, { opacity: 0, duration: 0.1, ease: "none" }, e.end);
+      if (e.k === "say") tl.to(mascot, { scale: 1.08, duration: 0.08, ease: "none" }, e.t).to(mascot, { scale: 1, duration: 0.16, ease: "steps(2)" }, e.t + 0.08);
+    }
+    if (e.k === "ach") {
+      const id = "#hud-ach-" + e.i;
+      xp += e.xp;
+      tl.to("#hud-top", { opacity: 0, duration: 0.06, ease: "none" }, e.t - 0.04);
+      tl.fromTo(id, { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.2, ease: "steps(4)" }, e.t);
+      tl.to(id, { opacity: 0, duration: 0.1, ease: "none" }, e.t + 2.3);
+      tl.to("#hud-top", { opacity: 1, duration: 0.12, ease: "none" }, e.t + 2.42);
+      tl.to("#hud-xpf", { scaleX: xp / D.xpmax, duration: 0.6, ease: "steps(8)" }, e.t + 0.2);
+      tl.to(mascot, { y: -30, duration: 0.14, ease: "power2.out" }, e.t + 0.25).to(mascot, { y: 0, duration: 0.3, ease: "bounce.out" }, e.t + 0.39);
+    }
+  }
+  tl.set({}, {}, TOTAL);
+</script>

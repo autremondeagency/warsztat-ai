@@ -1,0 +1,17 @@
+{
+  "name": "filmy-z-kodu",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "node -e \"require('node:fs').copyFileSync('node_modules/gsap/dist/gsap.min.js', 'przyklad/film/assets/gsap.min.js')\""
+  },
+  "overrides": {
+    "undici": "7.30.5"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.9.7"
+  }
+}

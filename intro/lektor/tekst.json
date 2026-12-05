@@ -1,0 +1,10 @@
+[
+  {"id":"c00","tytul":"Otwarcie","tekst":"Ten film nie widział edytora wideo. Powstał z tekstu i kodu.","lead":0.02,"hold":0.55,"bez_napisow":true},
+  {"id":"c01","tytul":"Synchronizacja","tekst":"Piszesz, co ma powiedzieć lektor. Sceny to zwykłe strony. A obraz rusza dokładnie na słowo.","pauzy":{"Sceny":0.45,"A":0.4},"hold":1.7,"bez_napisow":true},
+  {"id":"c02","tytul":"Zawartość","tekst":"W środku: silnik, działający przykład i czternaście rozdziałów know-how.","pauzy":{"działający":0.45,"i":0.75},"hold":0.7,"bez_napisow":true},
+  {"id":"c03","tytul":"Role","tekst":"Który model do czego. Jeden prowadzi. Drugi wykonuje. Trzeci słucha i ogląda.","pauzy":{"Drugi":0.6,"Trzeci":0.45},"hold":0.6,"bez_napisow":true},
+  {"id":"c04","tytul":"Licznik","tekst":"Z ośmiuset dwudziestu dwóch skilli zostało zero. I wystarczyło.","hold":1.0,"bez_napisow":true,"pauzy":{"I":0.4}},
+  {"id":"c05","tytul":"Wpadki","tekst":"Do tego lista wpadek, żebyś nie powtarzał naszych.","pauzy":{"żebyś":0.35},"hold":1.0,"bez_napisow":true},
+  {"id":"c06","tytul":"Uruchomienie","tekst":"Sklonuj. Otwórz swojego asystenta. Powiedz: zrób mi film.","pauzy":{"Otwórz":1.05,"Powiedz:":0.35},"hold":0.8,"bez_napisow":true},
+  {"id":"c07","tytul":"Finał","tekst":"A jak utkniesz, twoje AI zapyta moje.","hold":2.9,"bez_napisow":true}
+]

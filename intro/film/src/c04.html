@@ -1,0 +1,35 @@
+<!--SFX
+click-a @ at(skilli) v=0.25
+stempel @ at(zero) v=0.36
+-->
+<!--HUD
+face @ at(ośmiuset) : wow
+face @ at(zero) : flat
+say @ at(wystarczyło) : smug : Serio.
+-->
+<style>
+  #c04-meter { position:absolute; top:107px; height:399px; width:100%; display:grid; place-items:center; overflow:hidden; }
+  #c04-meter::before { content:""; position:absolute; inset:20px; border:1px solid #45516a; border-radius:14px; }
+  #c04-number { color:var(--cream); transform-origin:center;
+    font:850 216px/1 var(--display); letter-spacing:-.043em; font-variant-numeric:tabular-nums; }
+  #c04-number > span { width:100%; text-align:center; }
+  #c04-meter-bar { position:absolute; inset:auto 24px 26px; height:23px; border:2px solid #53617b; border-radius:5px; background:#101524; overflow:hidden; }
+  #c04-fill { height:100%; width:100%; background:repeating-linear-gradient(90deg,#ff746d 0 35px,#342832 35px 41px); transform-origin:left; }
+  #c04-zero { position:absolute; top:390px; right:28px; --accent:var(--mint); font-size:52px; }
+</style>
+<div id="c04-stage" class="intro-stage">
+  <div id="c04-meter" class="intro-panel intro-majaki">
+    <div id="c04-number" data-licznik></div>
+    <div id="c04-meter-bar" aria-hidden="true"><div id="c04-fill"></div></div>
+  </div>
+  <div id="c04-zero" class="intro-label intro-stamp" data-napis>ZERO</div>
+</div>
+<script>
+  const osiemset = at("ośmiuset"), skilli = at("skilli"), zostalo = at("zostało"), zero = at("zero");
+  NAPISY("#c04-number", [["822", at("Z")], ["601", skilli], ["328", zostalo], ["79", zostalo + (zero - zostalo) * 0.55], ["0", zero]]);
+  PULSE("#c04-number", osiemset, { scale: 1.055 });
+  PULSE("#c04-meter-bar", at("dwóch"), { scale: 1.025, d: 0.21 });
+  tl.fromTo(q("#c04-fill"), { scaleX: 1 }, { scaleX: 0, duration: zero - skilli, ease: "power2.in" }, skilli);
+  SLAM("#c04-zero", zero, { from: 1.3, r0: 6, r: -8 });
+  PULSE("#c04-zero", at("wystarczyło"), { scale: 1.08 });
+</script>

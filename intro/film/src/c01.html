@@ -1,0 +1,69 @@
+<!--SFX
+typing-a @ at(Piszesz)+0.2 v=0.12
+click-b @ at(strony) v=0.23
+stempel @ at(słowo)+0.9 v=0.28
+-->
+<!--HUD
+face @ at(Piszesz) : neutral
+face @ at(rusza) : wow
+face @ at(słowo) : smug
+-->
+<style>
+  #c01-shell { position:absolute; inset:108px 0 110px; display:grid; place-items:center; }
+  #c01-shell::before { content:""; position:absolute; inset:15px; border:2px dashed #46526b; border-radius:13px; }
+  #c01-tabs { position:absolute; top:72px; left:27px; display:flex; gap:12px; }
+  #c01-tabs i { width:86px; height:36px; border-radius:10px 10px 0 0; background:#3c4664; transform-origin:bottom; }
+  #c01-tabs i:nth-child(2) { background:#7a6350; }
+  #c01-tabs i:nth-child(3) { background:#48736e; }
+  #c01-json, #c01-html, #c01-phrase { position:absolute; inset:0; display:grid; place-content:center; }
+  #c01-json code, #c01-html code { padding:24px; background:#101524; border-radius:9px; }
+  #c01-json code { color:var(--cyan); }
+  #c01-html code { color:var(--amber); }
+  #c01-phrase { grid-auto-flow:column; gap:18px; font-size:62px; }
+  #c01-phrase span { position:relative; padding:12px 9px; border-radius:8px; color:var(--cream); background:#283044; }
+  #c01-phrase i { position:absolute; top:calc(100% + 13px); inset-inline:30%; height:8px; border-radius:6px; background:var(--pink); }
+  #c01-stamp { position:absolute; top:165px; left:150px; --accent:var(--mint); }
+  #c01-under { position:absolute; bottom:72px; left:26px; width:668px; height:8px; background:#333e53; }
+  #c01-under i { display:block; height:100%; background:var(--mint); transform-origin:left; }
+</style>
+<div id="c01-stage" class="intro-stage">
+  <div id="c01-tabs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="c01-shell" class="intro-panel intro-majaki">
+    <div id="c01-json"><code id="c01-json-line" class="intro-mono" data-napis>"tekst": "na słowo"</code></div>
+    <div id="c01-html"><code id="c01-html-line" class="intro-mono" data-napis>&lt;h1&gt;na słowo&lt;/h1&gt;</code></div>
+    <div id="c01-phrase" class="intro-mono" data-napis>
+      <span>na<i aria-hidden="true"></i></span>
+      <span>słowo<i aria-hidden="true"></i></span>
+    </div>
+    <div id="c01-stamp" class="intro-stamp intro-label" data-napis>NA SŁOWO</div>
+  </div>
+  <div id="c01-under" aria-hidden="true"><i></i></div>
+</div>
+<script>
+  const lektor = at("Piszesz") + 0.2;
+  const strony = at("strony");
+  const dokladnie = at("dokładnie");
+  const stempel = at("słowo") + 0.9;
+  PULSE("#c01-tabs i:nth-child(1)", at("Piszesz"), { scale: 1.2 });
+  IN("#c01-json", lektor, { d: 0.14 });
+  TYPE("#c01-json-line", lektor, 0.25);
+  FADE("#c01-json", strony - 0.06, 0.06);
+  PULSE("#c01-tabs i:nth-child(2)", at("Sceny"), { scale: 1.2 });
+  IN("#c01-html", strony, { d: 0.14 });
+  TYPE("#c01-html-line", strony, 0.24);
+  FADE("#c01-html", dokladnie - 0.06, 0.06);
+  PULSE("#c01-tabs i:nth-child(3)", at("rusza"), { scale: 1.2 });
+  IN("#c01-phrase", dokladnie, { y: 12, d: 0.13 });
+  const slowa = qa("#c01-phrase span");
+  const kursory = qa("#c01-phrase i");
+  gsap.set(kursory, { opacity: 0 });
+  [at("na"), at("słowo")].forEach((t, i) => {
+    tl.set(kursory[i], { opacity: 1 }, t);
+    tl.fromTo(slowa[i], { backgroundColor: "#283044", color: "#fff3e0" },
+      { backgroundColor: "#66e4ed", color: "#111827", duration: 0.13, ease: "none" }, t);
+    if (i > 0) tl.set(kursory[i - 1], { opacity: 0 }, t);
+  });
+  FADE("#c01-phrase", stempel - 0.08, 0.08);
+  SLAM("#c01-stamp", stempel, { from: 1.18, r0: 2, r: -4 });
+  tl.fromTo(q("#c01-under i"), { scaleX: 0.06 }, { scaleX: 1, duration: 0.82, ease: "power2.out" }, stempel);
+</script>

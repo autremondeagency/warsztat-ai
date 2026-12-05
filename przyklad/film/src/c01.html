@@ -1,0 +1,25 @@
+<!--SFX
+click-a @ at(rusza) v=0.2
+whoosh-c @ at(Pauza)
+-->
+<!--HUD
+face @ at(rusza) : wow
+face @ at(rytm) : happy
+-->
+<style>
+  .tor { position:absolute; left:140px; top:615px; width:720px; height:122px; display:flex;
+    align-items:center; justify-content:space-between; }
+  .tor::before { content:""; position:absolute; height:4px; background:var(--line); inset:59px 0 auto; }
+  .punkt { position:relative; width:38px; height:38px; border:4px solid var(--cyan);
+    border-radius:50%; background:var(--panel); }
+  #puls { position:absolute; left:0; width:38px; height:38px; border-radius:50%;
+    background:var(--cyan); box-shadow:0 0 46px var(--cyan); }
+</style>
+<div class="tor" aria-hidden="true"><i class="punkt"></i><i class="punkt"></i><i class="punkt"></i><i class="punkt"></i><i id="puls"></i></div>
+<script>
+  LN(".punkt", 0.15, { x: -26, st: 0.13 });
+  POP("#puls", at("Obraz"));
+  TO("#puls", at("rusza"), { x: 227, duration: 0.24 });
+  TO("#puls", at("Pauza"), { x: 455, duration: 0.24 });
+  TO("#puls", at("rytm"), { x: 682, duration: 0.24 });
+</script>

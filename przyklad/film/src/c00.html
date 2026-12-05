@@ -1,0 +1,21 @@
+<!--SFX
+pop-a @ at(kodu)
+typing-b @ DUR-2.45
+-->
+<style>
+  .otwarcie { position:absolute; left:140px; top:515px; width:720px; text-align:center; }
+  .otwarcie .big { font-size:146px; }
+  .otwarcie .ln { font-size:48px; }
+  .znak-kodu { position:absolute; left:305px; top:755px; width:390px; height:106px; display:grid;
+    place-items:center; border:3px solid var(--cyan); border-radius:12px; color:var(--cyan);
+    font:600 52px var(--f-mono); background:#101f36; }
+</style>
+<div class="otwarcie"><div class="big" id="start">{{TYTUL}}</div><div class="ln" id="plik" data-napis>scena.html</div></div>
+<div class="znak-kodu" id="znak" aria-hidden="true">&lt; / &gt;</div>
+<script>
+  IN("#start", 0.12, { y: 30 });
+  OUT("#start", DUR - 2.55);
+  TYPE("#plik", DUR - 2.45, 0.43);
+  POP("#znak", at("kodu"));
+  TO("#znak", at("HTML"), { scale: 1.13, duration: 0.4, yoyo: true, repeat: 1 });
+</script>

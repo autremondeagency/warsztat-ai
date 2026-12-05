@@ -1,0 +1,18 @@
+<!--VIDEO
+wzor.mp4 @ 0 : 120,542,760,428 : DUR
+-->
+<!--SFX
+swipe-impact @ at(Klip)
+-->
+<style>
+  .wideo-plakietka { left:145px; top:423px; }
+  .wideo-ramka { position:absolute; left:120px; top:542px; width:760px; height:428px;
+    border:5px solid var(--cyan); box-shadow:0 0 28px #4fd6ff55; }
+</style>
+<div class="nflash"></div>
+<div class="wideo-ramka" aria-hidden="true"></div>
+<div class="nchip wideo-plakietka" id="wzor"><i class="kropka"></i><span>KLIP TESTOWY</span></div>
+<script>
+  CHIP("#wzor", at("Klip"), { x: -60 });
+  FLASH(at("Klip"), { v: 0.25 });
+</script>

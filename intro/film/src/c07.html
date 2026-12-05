@@ -1,0 +1,65 @@
+<!--SFX
+whoosh-c @ at(zapyta) v=0.26
+pop-b @ at(moje) v=0.25
+chime @ at(moje)+1.2 v=0.28
+-->
+<!--HUD
+face @ at(utkniesz) : wow
+face @ at(zapyta) : neutral
+face @ at(moje) : happy
+-->
+<style>
+  #c07-twin { position:absolute; inset:97px 0 86px; }
+  #c07-twin .intro-panel { position:absolute; top:17px; width:222px; height:348px; display:grid; place-content:center; justify-items:center; gap:18px; }
+  #c07-left { left:0; }
+  #c07-right { right:0; --accent:var(--pink); }
+  #c07-left .intro-portret, #c07-right .intro-portret { width:175px; height:219px; }
+  #c07-right .intro-portret { filter:hue-rotate(145deg) saturate(1.4); }
+  #c07-name { position:absolute; top:406px; left:0; right:0; text-align:center; }
+  #c07-cable { position:absolute; top:190px; left:216px; width:288px; height:8px; background:#536581; }
+  #c07-question { position:absolute; top:145px; left:181px; width:100px; height:87px; display:grid; place-items:center; color:var(--cyan); border:3px solid var(--cyan); border-radius:14px; background:#212c43; font-size:49px; }
+  #c07-question::after { content:""; position:absolute; left:19px; bottom:-10px; width:15px; height:15px; background:#212c43; border-left:3px solid var(--cyan); border-bottom:3px solid var(--cyan); transform:rotate(-45deg); }
+  #c07-end { position:absolute; inset:14px 0 23px; overflow:hidden; background:radial-gradient(ellipse at 75% 30%,#3b2b48 0,#242739 55%,#191e2f 100%); }
+  #c07-end::before { content:""; position:absolute; inset:20px; border:2px dashed #59617e; border-radius:13px; }
+  #c07-brand { position:absolute; top:185px; left:46px; font-size:100px; }
+  #c07-logo { position:absolute; right:45px; top:47px; width:119px; --accent:var(--pink); }
+  #c07-cta { position:absolute; left:60px; width:600px; bottom:82px; text-align:center; font-size:50px; white-space:nowrap; padding:15px 10px 20px; border-radius:11px; background:#c9ef9a; color:#142018; }
+  #c07-load { position:absolute; left:50px; right:50px; bottom:47px; height:8px; border-radius:4px; background:#4b5067; }
+  #c07-load i { display:block; height:100%; transform-origin:left; background:var(--pink); }
+</style>
+<div id="c07-stage" class="intro-stage">
+  <div id="c07-twin">
+    <div id="c07-cable" aria-hidden="true"></div>
+    <div id="c07-left" class="intro-panel"><div class="intro-portret" aria-hidden="true">{{SVG_BOT_WOW}}</div><i class="intro-lamp"></i></div>
+    <div id="c07-right" class="intro-panel"><div class="intro-portret" aria-hidden="true">{{SVG_BOT_HAPPY}}</div><i class="intro-lamp"></i></div>
+    <div id="c07-question" class="intro-mono" aria-hidden="true">?</div>
+    <div id="c07-name" class="intro-label" data-napis>twoje AI</div>
+  </div>
+  <div id="c07-end" class="intro-panel">
+    <div id="c07-brand" class="intro-title" data-napis>WARSZTAT<br><span>AI</span></div>
+    <div id="c07-logo" class="intro-mark" aria-hidden="true">&lt;/&gt;</div>
+    <div id="c07-cta" class="intro-label" data-napis>czytaj „Zacznij tutaj”</div>
+    <div id="c07-load" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<script>
+  const send = at("zapyta"), receive = at("moje"), ending = receive + 1.2, action = ending + 1.75;
+  PULSE("#c07-left .intro-portret", at("A"), { scale: 1.08 });
+  PULSE("#c07-right .intro-portret", at("utkniesz"), { scale: 1.065 });
+  IN("#c07-name", at("twoje"), { y: 14, d: 0.16 });
+  tl.fromTo(q("#c07-question"), { opacity: 0, x: 0, y: 13 },
+    { opacity: 1, x: 78, y: -59, duration: (receive - send) * 0.9, ease: "power1.out" }, send);
+  tl.fromTo(q("#c07-question"), { x: 78, y: -59 },
+    { x: 255, y: 3, duration: 0.4, ease: "power2.in", immediateRender: false }, receive);
+  PULSE("#c07-left .intro-lamp", at("AI"), { scale: 1.5, d: 0.19 });
+  PULSE("#c07-right .intro-lamp", receive, { scale: 1.55 });
+  FADE("#c07-twin", ending - 0.09, 0.09);
+  IN("#c07-end", ending, { s: 0.97, d: 0.24, ease: "expo.out" });
+  tl.fromTo(q("#c07-load i"), { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power1.inOut" }, ending);
+  FADE("#c07-brand", action - 0.1);
+  IN("#c07-cta", action, { y: 21, d: 0.22 });
+  tl.fromTo(q("#c07-logo"), { x: 0, y: 0, scale: 1 },
+    { x: -255, y: 158, scale: 1.85, duration: 0.53, ease: "back.out(1.3)", immediateRender: false }, action);
+  tl.fromTo(q("#c07-load i"), { scaleX: 0, backgroundColor: "#c9ef9a" },
+    { scaleX: 1, duration: 2.4, ease: "none", immediateRender: false }, action);
+</script>

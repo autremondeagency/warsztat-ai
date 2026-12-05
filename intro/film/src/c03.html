@@ -1,0 +1,60 @@
+<!--SFX
+click-a @ at(prowadzi) v=0.25
+click-b @ at(wykonuje) v=0.24
+pop-a @ at(słucha) v=0.25
+-->
+<!--HUD
+face @ at(Który) : neutral
+face @ at(prowadzi) : happy
+face @ at(wykonuje) : neutral
+face @ at(ogląda) : wow
+-->
+<style>
+  #c03-grid { position:absolute; top:122px; inset-inline:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .c03-slot { min-width:0; height:327px; display:grid; align-content:center; justify-items:center; gap:22px; }
+  .c03-slot:nth-child(2) { --accent:var(--pink); }
+  .c03-slot:nth-child(3) { --accent:var(--mint); }
+  .c03-slot .intro-portret { width:175px; height:219px; }
+  #c03-one { filter:hue-rotate(7deg); }
+  #c03-two { filter:hue-rotate(140deg) saturate(1.4); }
+  #c03-three { filter:hue-rotate(251deg) saturate(1.2); }
+  #c03-titles { position:absolute; top:493px; left:0; right:0; height:98px; text-align:center; }
+  #c03-titles div { position:absolute; inset:0; display:grid; place-items:center; font-size:55px; }
+  #c03-route { position:absolute; top:77px; left:114px; width:491px; height:8px; background:#364056; border-radius:4px; }
+  #c03-route b { position:absolute; top:-7px; left:0; width:22px; height:22px; border-radius:4px; background:var(--cyan); }
+</style>
+<div id="c03-stage" class="intro-stage">
+  <div id="c03-route" aria-hidden="true"><b id="c03-cursor"></b></div>
+  <div id="c03-grid">
+    <div class="c03-slot intro-panel"><div id="c03-one" class="intro-portret" aria-hidden="true">{{SVG_BOT_HAPPY}}</div><i class="intro-lamp"></i></div>
+    <div class="c03-slot intro-panel"><div id="c03-two" class="intro-portret" aria-hidden="true">{{SVG_BOT_NEUTRAL}}</div><i class="intro-lamp"></i></div>
+    <div class="c03-slot intro-panel"><div id="c03-three" class="intro-portret" aria-hidden="true">{{SVG_BOT_WOW}}</div><i class="intro-lamp"></i></div>
+  </div>
+  <div id="c03-titles" class="intro-panel intro-majaki">
+    <div id="c03-head" class="intro-label" data-napis>TRZY ROLE</div>
+    <div id="c03-lead" class="intro-label" data-napis>PROWADZI</div>
+    <div id="c03-do" class="intro-label" data-napis>WYKONUJE</div>
+    <div id="c03-review" class="intro-label" data-napis>SŁUCHA I OGLĄDA</div>
+  </div>
+</div>
+<script>
+  const prowadzi = at("prowadzi"), wykonuje = at("wykonuje"), slucha = at("słucha");
+  PULSE(".c03-slot", at("Który"));
+  PULSE("#c03-titles", at("czego"), { scale: 0.98 });
+  IN("#c03-head", at("Który") + 0.1, { y: 8, d: 0.16 });
+  FADE("#c03-head", prowadzi - 0.07, 0.07);
+  POP("#c03-cursor", prowadzi, { d: 0.24 });
+  IN("#c03-one", prowadzi, { y: 28, d: 0.28 });
+  IN("#c03-lead", prowadzi, { y: 8, d: 0.16 });
+  FADE("#c03-lead", wykonuje - 0.07, 0.07);
+  tl.fromTo(q("#c03-cursor"), { x: 0, backgroundColor: "#66e4ed" },
+    { x: 234, backgroundColor: "#ff746d", duration: 0.36, ease: "power3.out", immediateRender: false }, wykonuje);
+  IN("#c03-two", wykonuje, { s: 0.72, d: 0.34, ease: "back.out(1.6)" });
+  IN("#c03-do", wykonuje, { y: 8, d: 0.16 });
+  FADE("#c03-do", slucha - 0.07, 0.07);
+  tl.fromTo(q("#c03-cursor"), { x: 234, backgroundColor: "#ff746d" },
+    { x: 469, backgroundColor: "#c9ef9a", duration: 0.39, ease: "expo.out", immediateRender: false }, slucha);
+  IN("#c03-three", slucha, { y: 24, d: 0.26 });
+  IN("#c03-review", slucha, { y: 8, d: 0.16 });
+  PULSE("#c03-three", at("ogląda"), { scale: 1.09 });
+</script>

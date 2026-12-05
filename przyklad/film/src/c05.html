@@ -1,0 +1,18 @@
+<!--HUD
+face @ 0 : happy
+ach @ 2.05 : Render gotowy : 10
+-->
+<!--SFX
+stempel @ 0.45
+-->
+<style>
+  .wynik { left:145px; right:auto; top:525px; width:710px; font-size:66px; }
+  .status { position:absolute; left:140px; top:690px; width:720px; text-align:center; }
+</style>
+<div class="nstamp wynik" id="stempel">{{FORMAT}}</div>
+<div class="ln status" id="koniec" data-napis>Do odtworzenia</div>
+<script>
+  SLAM("#stempel", 0.22, { from: 1.15, r0: -4, r: 0 });
+  OUT("#stempel", 3.5, { d: 0.08 });
+  TYPEW("#koniec", 3.7, 0.35);
+</script>

@@ -1,0 +1,91 @@
+<style>
+  .bg-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 18%, #1a2c5e 0%, #0d1a3d 38%, #060a1f 78%);
+  }
+  .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+  }
+  .bg-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff6e2;
+  }
+  #bg-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.2px);
+    background-size: 5px 5px;
+  }
+  #bg-vig {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+  }
+  .bg-win {
+    position: absolute;
+    left: 36px;
+    top: 290px;
+    width: 1008px;
+    height: 822px;
+    border: 3px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .bg-bar {
+    height: 50px;
+    border-bottom: 3px solid var(--line);
+    background: #0f1620;
+    padding: 0 81px;
+    font: 500 24px/47px var(--f-mono);
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .bg-title {
+    position: absolute;
+    opacity: 0;
+  }
+</style>
+
+<!-- Tło: nocne niebo, migoczące gwiazdy i poświata -->
+<div class="bg-sky"></div>
+<div class="bg-glow" data-layout-ignore style="left: -300px; top: 1250px; width: 900px; height: 900px; background: #ff9d3c; opacity: 0.16"></div>
+<div class="bg-glow" data-layout-ignore style="left: 560px; top: -260px; width: 820px; height: 820px; background: #4a6cff; opacity: 0.16"></div>
+<div id="bg-stars" data-layout-ignore></div>
+<div id="bg-grain" data-layout-ignore></div>
+<div id="bg-vig" data-layout-ignore></div>
+<div class="bg-win"><div class="bg-bar">{{WINDOW_TITLES}}</div></div>
+
+<script>
+  const TOTAL = {{TOTAL}};
+  let title = null;
+  for (const [t, index] of {{WINDOW_CHANGES}}) {
+    if (title) tl.set(title, { opacity: 0 }, t);
+    title = q("#bg-title" + index);
+    tl.set(title, { opacity: 1 }, t);
+  }
+  // gwiazdy: stałe położenia (generator z ziarnem, żeby każdy render był taki sam)
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const box = q("#bg-stars");
+  for (let i = 0; i < 110; i++) {
+    const s = document.createElement("div");
+    s.className = "bg-star";
+    const r = rnd() < 0.12 ? 4 : rnd() < 0.5 ? 3 : 2;
+    s.style.width = s.style.height = r + "px";
+    s.style.left = Math.round(rnd() * 1080) + "px";
+    s.style.top = Math.round(rnd() * 1920) + "px";
+    box.appendChild(s);
+    const base = 0.25 + rnd() * 0.6;
+    const d = 1.2 + rnd() * 2.6;
+    gsap.set(s, { opacity: base });
+    tl.to(s, { opacity: base * 0.2, duration: d, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(TOTAL / d) }, rnd() * 2);
+  }
+  tl.fromTo(box, { y: 0 }, { y: -60, duration: TOTAL, ease: "none" }, 0);
+  tl.set({}, {}, TOTAL);
+</script>

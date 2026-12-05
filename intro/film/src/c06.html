@@ -1,0 +1,70 @@
+<!--SFX
+typing-a @ at(Sklonuj) v=0.13
+whoosh-c @ at(Otwórz) v=0.23
+pop-a @ at(Powiedz) v=0.29
+-->
+<!--HUD
+face @ at(Sklonuj) : neutral
+face @ at(Otwórz) : happy
+face @ at(Powiedz) : smug
+-->
+<style>
+  #c06-steps { position:absolute; inset:50px 21px auto; height:98px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .c06-tab { position:relative; height:85px; display:grid; place-items:center; background:#141a29; box-shadow:none; }
+  .c06-tab > span { position:absolute; color:var(--accent); }
+  .c06-tab:nth-child(2) { --accent:var(--amber); }
+  .c06-tab:nth-child(3) { --accent:var(--pink); }
+  .c06-tab i { width:27px; height:17px; border-left:5px solid var(--mint); border-bottom:5px solid var(--mint); transform:rotate(-45deg); }
+  #c06-deck { position:absolute; inset:170px 0 56px; overflow:hidden; }
+  .c06-slide { position:absolute; inset:0; display:grid; place-content:center; gap:30px; justify-items:center; }
+  #c06-terminal { background:#151d2b; }
+  #c06-terminal::before { content:""; position:absolute; inset:20px; border:2px solid #3e4c62; border-radius:12px; }
+  #c06-command { padding:19px 35px; border-radius:10px; background:#101524; color:var(--cyan); font-size:48px; }
+  #c06-terminal-mark { width:102px; }
+  #c06-hint, #c06-chat-label { font-size:54px; color:var(--cream, #fff3e0); opacity:0.9; }
+  #c06-chat-box { height:230px !important; }
+  #c06-chat { background:#1b2233; }
+  #c06-chat-box { position:relative; display:grid; align-content:center; gap:19px; width:432px; height:296px; padding:33px; border:2px solid #5b617b; border-radius:18px; background:#111626; }
+  #c06-chat-box i { height:47px; width:69%; border-radius:9px; background:#596380; }
+  #c06-chat-box i:nth-child(2) { justify-self:end; background:#80664d; width:52%; }
+  #c06-chat-box i:nth-child(3) { width:45%; background:#4d777f; }
+  #c06-prompt { background:#292036; }
+  #c06-prompt-text { position:relative; padding:36px 36px 41px; border:3px solid var(--pink); border-radius:16px; background:#33253d; font-size:66px; }
+  #c06-prompt-text::after { content:""; position:absolute; right:40px; bottom:-16px; width:25px; height:25px; background:#33253d; border-right:3px solid var(--pink); border-bottom:3px solid var(--pink); transform:rotate(45deg); }
+</style>
+<div id="c06-stage" class="intro-stage">
+  <div id="c06-steps">
+    <div class="c06-tab intro-panel"><span id="c06-num-1" class="intro-label" data-napis>1</span><i id="c06-tick-1" aria-hidden="true"></i></div>
+    <div class="c06-tab intro-panel"><span id="c06-num-2" class="intro-label" data-napis>2</span><i id="c06-tick-2" aria-hidden="true"></i></div>
+    <div class="c06-tab intro-panel"><span id="c06-num-3" class="intro-label" data-napis>3</span></div>
+  </div>
+  <div id="c06-deck" class="intro-panel intro-majaki">
+    <div id="c06-terminal" class="c06-slide">
+      <div id="c06-terminal-mark" class="intro-mark" aria-hidden="true">&gt;_</div>
+      <code id="c06-command" class="intro-mono" data-napis>git clone</code>
+      <div id="c06-hint" class="intro-label" data-napis>pobierz folder</div>
+    </div>
+    <div id="c06-chat" class="c06-slide"><div id="c06-chat-box" aria-hidden="true"><i></i><i id="c06-reply"></i><i></i></div><div id="c06-chat-label" class="intro-label" data-napis>twój asystent AI</div></div>
+    <div id="c06-prompt" class="c06-slide"><div id="c06-prompt-text" class="intro-label" data-napis>zrób mi film</div></div>
+  </div>
+</div>
+<script>
+  const clone = at("Sklonuj"), open = at("Otwórz"), say = at("Powiedz");
+  POP("#c06-num-1", clone, { d: 0.2 });
+  IN("#c06-terminal", clone, { y: 30, d: 0.23 });
+  TYPE("#c06-command", clone, 0.26);
+  IN("#c06-hint", clone + 0.15, { y: 10, d: 0.16 });
+  FADE("#c06-num-1", open - 0.1);
+  FADE("#c06-terminal", open - 0.1);
+  POP("#c06-tick-1", open);
+  POP("#c06-num-2", open, { d: 0.2 });
+  IN("#c06-chat", open, { x: 54, d: 0.29, ease: "expo.out" });
+  PULSE("#c06-reply", at("asystenta"), { scale: 1.15 });
+  FADE("#c06-num-2", say - 0.1);
+  FADE("#c06-chat", say - 0.1);
+  POP("#c06-tick-2", say);
+  POP("#c06-num-3", say, { d: 0.2 });
+  IN("#c06-prompt", say, { y: 45, d: 0.28 });
+  IN("#c06-prompt-text", at("zrób"), { s: 0.83, y: 12, d: 0.22, ease: "back.out(1.45)" });
+  PULSE("#c06-prompt-text", at("film"), { scale: 1.035, d: 0.27 });
+</script>

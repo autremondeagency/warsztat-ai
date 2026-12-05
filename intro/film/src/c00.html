@@ -1,0 +1,61 @@
+<!--SFX
+click-a @ at(edytora) v=0.27
+stempel @ at(Powstał) v=0.28
+pop-a @ at(tekstu) v=0.31
+-->
+<!--HUD
+face @ at(Ten) : neutral
+face @ at(wideo) : flat
+face @ at(Powstał) : wow
+face @ at(kodu) : happy
+-->
+<style>
+  #c00-stage { display:grid; align-items:center; }
+  #c00-target { position:absolute; inset:24px; border:2px solid #38445a; border-radius:28px; }
+  #c00-target i { position:absolute; inset:42px; border:1px solid #3c4761; border-radius:50%; }
+  #c00-target i + i { inset:108px; }
+  #c00-target b { position:absolute; inset:calc(50% - 25px); border:2px solid var(--pink); border-radius:8px; }
+  #c00-editor { position:absolute; inset:54px 0 57px; display:grid; grid-template-rows:55px 1fr 170px; overflow:hidden; }
+  #c00-bar { display:flex; align-items:center; gap:12px; padding:0 24px; background:#272f43; }
+  #c00-bar i { width:12px; height:12px; border-radius:50%; background:#8798b5; }
+  #c00-preview { position:relative; margin:18px 22px; background:#0f1321; border:1px solid #3e4a60; border-radius:10px; }
+  #c00-preview::after {
+    content:""; position:absolute; inset:16% 28%;
+    background:linear-gradient(145deg,#69dfe7 0 30%,#272f50 30% 45%,#ff746d 45% 67%,#3e4a60 67%);
+    border:3px solid #657390; border-radius:6px;
+  }
+  #c00-tracks { position:relative; display:grid; align-content:center; gap:10px; padding:14px 22px 14px 50px; background:#242c40; }
+  #c00-tracks i { height:32px; border-radius:5px; background:repeating-linear-gradient(90deg,#65939f 0 70px,#334658 70px 78px,#506282 78px 168px,#303949 168px 176px); }
+  #c00-tracks i:nth-child(2) { width:82%; filter:hue-rotate(70deg); }
+  #c00-tracks i:nth-child(3) { width:96%; filter:hue-rotate(145deg); }
+  #c00-playhead { position:absolute; top:6px; bottom:6px; left:115px; width:4px; background:var(--cream); box-shadow:0 0 10px var(--cream); }
+  #c00-cancel { position:absolute; inset:110px 55px; border:10px solid var(--pink); border-radius:18px; }
+  #c00-cancel::after { content:""; position:absolute; left:5%; right:5%; top:50%; height:10px; background:var(--pink); transform:rotate(-30deg); }
+  #c00-title { position:absolute; left:37px; top:204px; }
+  #c00-track { position:absolute; bottom:80px; left:42px; width:638px; height:8px; border-radius:4px; background:#455069; overflow:hidden; }
+  #c00-track i { display:block; height:100%; background:var(--pink); transform-origin:left; }
+</style>
+<div id="c00-stage" class="intro-stage">
+  <div id="c00-target" class="intro-majaki" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div id="c00-editor" class="intro-panel" aria-hidden="true">
+    <div id="c00-bar"><i></i><i></i><i></i></div>
+    <div id="c00-preview"></div>
+    <div id="c00-tracks"><i></i><i></i><i></i><b id="c00-playhead"></b></div>
+  </div>
+  <div id="c00-cancel" aria-hidden="true"></div>
+  <div id="c00-title" class="intro-title" data-napis>FILMY<br><span>Z KODU</span></div>
+  <div id="c00-track" aria-hidden="true"><i></i></div>
+</div>
+<script>
+  PULSE("#c00-target b", at("Ten"), { scale: 1.25, d: 0.37 });
+  PULSE("#c00-target i", at("widział"), { scale: 0.94, d: 0.38 });
+  IN("#c00-editor", 0.04, { s: 0.94, y: 18, d: 0.22 });
+  PULSE("#c00-editor", at("edytora"), { scale: 1.03, d: 0.18 });
+  tl.fromTo(q("#c00-playhead"), { x: 0 }, { x: 430, duration: at("Powstał") - at("wideo"), ease: "none" }, at("wideo"));
+  SLAM("#c00-cancel", at("Powstał"), { from: 1.08, r0: 6, r: -7 });
+  FADE("#c00-cancel", at("tekstu") - 0.1);
+  FADE("#c00-editor", at("tekstu") - 0.1);
+  IN("#c00-title", at("tekstu"), { y: 18, d: 0.22 });
+  IN("#c00-track", at("tekstu"), { d: 0.24 });
+  tl.fromTo(q("#c00-track i"), { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "power2.out" }, at("kodu"));
+</script>

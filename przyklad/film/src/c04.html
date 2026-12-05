@@ -1,0 +1,15 @@
+<!--HUD
+face @ at(Pierwsza) : happy
+face @ at(Druga) : flat
+-->
+<style>
+  .portret { position:absolute; left:285px; top:420px; width:340px; height:425px; padding:45px;
+    background:radial-gradient(ellipse,#4fd6ff33,transparent 68%); }
+</style>
+<div class="portret" id="pierwsza" aria-hidden="true">{{SVG_BOT_HAPPY}}</div>
+<div class="portret" id="druga" aria-hidden="true">{{SVG_BOT_FLAT}}</div>
+<script>
+  IN("#pierwsza", at("Pierwsza"), { y: 24 });
+  OUT("#pierwsza", at("Druga") - 0.13);
+  POP("#druga", at("Druga"), { from: 0.94 });
+</script>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "c00",
+    "tytul": "Kod",
+    "tekst": "Film z kodu. Sceny piszemy w HTML.",
+    "pauzy": {"Sceny": 0.4},
+    "bez_napisow": true,
+    "okno": "film-z-kodu",
+    "poziom": "DEMO",
+    "hold": 0.6
+  },
+  {
+    "id": "c01",
+    "tytul": "Słowa",
+    "tekst": "Obraz rusza na słowo. Pauza zmienia rytm.",
+    "pauzy": {"Pauza": 0.7},
+    "hold": 0.55
+  },
+  {
+    "id": "c02",
+    "tytul": "Przerwa",
+    "hold": 3.4
+  },
+  {
+    "id": "c03",
+    "tytul": "Wideo",
+    "tekst": "Klip wchodzi pod animację.",
+    "bez_napisow": true,
+    "hold": 1.2
+  },
+  {
+    "id": "c04",
+    "tytul": "Kwestie",
+    "ogon": 1.3,
+    "kwestie": [
+      {"id": "c04a", "at": 0.5, "tekst": "Pierwsza kwestia."},
+      {"id": "c04b", "at": "+0.35", "tekst": "Druga brzmi ciszej.", "filtr": "srodek"}
+    ]
+  },
+  {
+    "id": "c05",
+    "tytul": "Render",
+    "tekst": "I gotowe. Czas na eksport.",
+    "bez_napisow": true,
+    "hold": 3.3
+  }
+]

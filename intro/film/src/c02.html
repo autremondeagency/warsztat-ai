@@ -1,0 +1,59 @@
+<!--SFX
+whoosh-c @ at(silnik) v=0.25
+click-b @ at(przykład) v=0.23
+pop-b @ at(czternaście) v=0.25
+-->
+<!--HUD
+face @ at(W) : neutral
+face @ at(przykład) : happy
+face @ at(czternaście) : wow
+-->
+<style>
+  #c02-stage { display:grid; align-content:center; gap:20px; }
+  .c02-card { --accent:var(--cyan); position:relative; height:174px; display:flex; align-items:center; gap:25px; padding:24px;
+    background:linear-gradient(100deg,#202a3c,#171d2d); border-left:5px solid var(--accent); }
+  .c02-card:nth-child(2) { --accent:var(--pink); }
+  .c02-card:nth-child(3) { --accent:var(--mint); }
+  .c02-card .intro-mark { flex:0 0 105px; }
+  .c02-card::after { content:""; position:absolute; inset:24px 28px 24px 160px; opacity:.38; border-radius:8px;
+    background:repeating-linear-gradient(90deg,transparent 0 28px,#4a566b 28px 30px); pointer-events:none; }
+  .c02-card .intro-label { position:relative; z-index:1; padding:12px 10px; background:#1b2233; font-size:53px; }
+  #c02-count { min-width:1.55em; color:var(--mint); font-variant-numeric:tabular-nums; }
+  #c02-know { position:absolute; z-index:1; right:22px; bottom:17px; color:var(--mint); padding:7px 12px; font-size:26px; background:#1b2832; }
+  #c02-rack { position:absolute; inset:20px -9px; border:2px solid #354259; border-radius:24px; pointer-events:none; }
+</style>
+<div id="c02-stage" class="intro-stage">
+  <div id="c02-rack" class="intro-majaki" aria-hidden="true"></div>
+  <div id="c02-engine" class="c02-card intro-panel">
+    <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4">
+      <path d="M17 11 5 24l12 13m14-26 12 13-12 13M28 6l-8 36" />
+    </svg></div>
+    <div id="c02-engine-label" class="intro-label" data-napis>SILNIK</div>
+  </div>
+  <div id="c02-demo" class="c02-card intro-panel">
+    <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4">
+      <rect x="4" y="6" width="40" height="36" rx="3"/><path d="M4 15h40M21 21l10 6-10 6Z" />
+    </svg></div>
+    <div id="c02-demo-label" class="intro-label" data-napis>PRZYKŁAD</div>
+  </div>
+  <div id="c02-guide" class="c02-card intro-panel">
+    <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4">
+      <path d="M8 5h25v33H8zM15 13h11m-11 8h11m-11 8h11M16 43h24V13" />
+    </svg></div>
+    <div class="intro-label"><span id="c02-count" data-licznik></span><span data-napis>ROZDZIAŁÓW</span></div>
+    <div id="c02-know" class="intro-mono" data-napis>know-how.</div>
+  </div>
+</div>
+<script>
+  const silnik = at("silnik"), przyklad = at("przykład"), jedenascie = at("czternaście");
+  PULSE("#c02-rack", at("W"), { scale: 0.96, d: 0.52 });
+  IN("#c02-engine", silnik, { x: -18, y: 30, d: 0.32 });
+  PULSE("#c02-engine .intro-mark", at("działający"), { scale: 1.15 });
+  DIM("#c02-engine-label", przyklad - 0.08);
+  IN("#c02-demo", przyklad, { x: 16, d: 0.32, ease: "back.out(1.35)" });
+  DIM("#c02-demo-label", jedenascie - 0.08);
+  IN("#c02-guide", jedenascie, { y: 30, d: 0.33, ease: "expo.out" });
+  NAPISY("#c02-count", [["01", jedenascie], ["05", jedenascie + 0.09], ["10", jedenascie + 0.19], ["14", at("rozdziałów")]]);
+  LN("#c02-know", at("know-how"), { x: -10, d: 0.16 });
+  PULSE("#c02-guide .intro-mark", at("know-how"), { scale: 1.1 });
+</script>

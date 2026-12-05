@@ -1,0 +1,42 @@
+<!--SFX
+typing-b @ at(lista) v=0.12
+click-a @ at(żebyś) v=0.22
+pop-b @ at(powtarzał) v=0.22
+-->
+<!--HUD
+face @ at(Do) : flat
+face @ at(lista) : wow
+face @ at(naszych) : wink
+-->
+<style>
+  #c05-log { position:absolute; inset:64px 0 70px; padding:94px 26px 26px; display:grid; grid-template-rows:repeat(3,1fr); gap:16px; }
+  #c05-log::before { content:""; position:absolute; top:0; left:0; right:0; height:66px; background:#252c40; border-radius:20px 20px 0 0; }
+  #c05-lamp { position:absolute; left:29px; top:27px; --accent:var(--pink); }
+  .c05-item { position:relative; display:flex; align-items:center; gap:23px; background:#101524; border:1px solid #354158; border-radius:10px; padding:12px 21px; }
+  .c05-item::after { content:""; position:absolute; top:50%; left:109px; width:67%; height:9px; transform:translateY(-50%);
+    background:repeating-linear-gradient(90deg,#303e54 0 35px,transparent 35px 41px); }
+  .c05-item .intro-mono { position:relative; z-index:1; background:#101524; padding:12px 14px 12px 4px; }
+  .c05-icon { flex:0 0 62px; position:relative; height:62px; border:2px solid #52617b; border-radius:9px; }
+  .c05-tick { position:absolute; left:14px; top:12px; width:29px; height:19px; border-left:5px solid var(--mint); border-bottom:5px solid var(--mint); transform:rotate(-45deg); }
+</style>
+<div id="c05-stage" class="intro-stage">
+  <div id="c05-log" class="intro-panel">
+    <i id="c05-lamp" class="intro-lamp" aria-hidden="true"></i>
+    <div class="c05-item"><div class="c05-icon" aria-hidden="true"><i id="c05-check-1" class="c05-tick"></i></div><div id="c05-error-1" class="intro-mono" data-napis>Czarne klatki</div></div>
+    <div class="c05-item"><div class="c05-icon" aria-hidden="true"><i id="c05-check-2" class="c05-tick"></i></div><div id="c05-error-2" class="intro-mono" data-napis>Tekst za szybko</div></div>
+    <div class="c05-item"><div class="c05-icon" aria-hidden="true"><i id="c05-check-3" class="c05-tick"></i></div><div id="c05-error-3" class="intro-mono" data-napis>Lektor bez pauz</div></div>
+  </div>
+</div>
+<script>
+  const first = at("lista"), second = at("żebyś"), third = at("powtarzał");
+  PULSE("#c05-lamp", at("Do"), { scale: 1.6, d: 0.45 });
+  TYPE("#c05-error-1", first, 0.22);
+  DIM("#c05-error-1", second - 0.07);
+  POP("#c05-check-1", second - 0.05, { from: 0.72 });
+  TYPE("#c05-error-2", second, 0.22);
+  DIM("#c05-error-2", third - 0.07);
+  POP("#c05-check-2", third - 0.05, { from: 0.72 });
+  TYPE("#c05-error-3", third, 0.22);
+  POP("#c05-check-3", at("naszych") + 0.35, { from: 0.72 });
+  PULSE("#c05-lamp", at("naszych") + 0.45, { scale: 1.4, d: 0.45 });
+</script>

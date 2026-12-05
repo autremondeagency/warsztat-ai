@@ -1,0 +1,13 @@
+{
+  "_opis": "Skopiuj do glosy.json. Klucze, np. bot, odpowiadają polom glos w tekst.json. voice_id to identyfikator głosu z ElevenLabs. Ustawienia sterują stabilnością, podobieństwem, ekspresją i tempem. Dla bot zmienna ELEVENLABS_VOICE_ID ma pierwszeństwo.",
+  "bot": {
+    "voice_id": "",
+    "ustawienia": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 1.0,
+      "use_speaker_boost": true
+    }
+  }
+}

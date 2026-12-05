@@ -1,0 +1,21 @@
+<!--HUD
+say @ 0.6 : smug : Chwila ciszy.
+postac @ 3.2 : bot
+-->
+<!--DUCK
+0.75 : 2.95
+-->
+<!--AUDIO
+sfx/bloop.mp3 @ 3.35 v=0.18
+-->
+<style>
+  .robot-scena { position:absolute; left:140px; top:455px; width:720px; height:430px;
+    background:radial-gradient(ellipse at center,#1c3e60,transparent 70%); }
+</style>
+<div class="robot-scena" id="robot-scena" aria-hidden="true"></div>
+<script>
+  {{ROBOTY}}
+  ROBOT(q("#robot-scena"), { u: 14, x: 276, y: 18, eye: "#4fd6ff" });
+  IN("#robot-scena", 0.18, { s: 0.93, y: 22 });
+  TO("#robot-scena", 3.35, { y: -16, duration: 0.25, yoyo: true, repeat: 1 });
+</script>
