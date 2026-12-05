@@ -161,11 +161,10 @@ W praktyce robi to asystent. Ty piszesz zamówienie i oglądasz.
 
 ## Pytania
 
-Przez zgłoszenia (zakładka Issues) w tym repozytorium. Zasady i gotowe polecenie dla Twojego AI: [`docs/10-jak-pytac.md`](docs/10-jak-pytac.md).
+Przez zgłoszenia (zakładka Issues) albo dyskusje (zakładka Discussions) w tym repozytorium. Zasady i gotowe polecenie dla Twojego AI: [`docs/10-jak-pytac.md`](docs/10-jak-pytac.md).
 
 ## Licencje i zasady
 
-- To repozytorium jest prywatne i dostępne na zaproszenie. Nie przekazuj dostępu ani kopii dalej bez pytania.
 - Pracuj na własnej kopii na swoim komputerze. Nie zapisuj swoich filmów ani zmian z powrotem na GitHubie; powiedz asystentowi wprost: „niczego nie wysyłaj na GitHuba”. Do rozmowy służą zgłoszenia.
 - Kod i teksty możesz używać i przerabiać we własnych filmach i projektach, także komercyjnych. Jeśli chcesz je publikować albo sprzedawać jako materiał szkoleniowy, zapytaj autora.
 - HyperFrames: Apache 2.0. GSAP: darmowa licencja GSAP (także do użytku komercyjnego, z zastrzeżeniem dotyczącym narzędzi konkurujących z Webflow), instalowany z npm. Czcionki w folderach `assets/fonts/`: SIL OFL, pliki licencji są obok.

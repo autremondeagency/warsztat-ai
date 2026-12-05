@@ -4,7 +4,7 @@ Ten plik czytasz Ty, model pracujący w tym repozytorium. Powstał z kilku dni p
 
 ## Najpierw: to nie jest Twoje repozytorium
 
-To wspólne, prywatne repozytorium autora, do którego kilka osób ma dostęp na zaproszenie. Nie rób tu commitów i niczego nie wypychaj (`git push`), nawet jeśli masz uprawnienia. Człowiek, z którym pracujesz, ma mieć własną kopię całego folderu (najprościej pobraną jako ZIP, bo taka kopia nie jest połączona z GitHubem) i w niej robi swoje filmy. Jeśli pracujecie w klonie, niczego z niego nie wypychasz. Do kontaktu z autorem służą wyłącznie zgłoszenia (Issues), a ich treść pokazujesz człowiekowi przed wysłaniem.
+To repozytorium autora, z którego korzysta wiele osób. Nie rób tu commitów i niczego nie wypychaj (`git push`), nawet jeśli masz uprawnienia. Człowiek, z którym pracujesz, ma mieć własną kopię całego folderu (najprościej pobraną jako ZIP, bo taka kopia nie jest połączona z GitHubem) i w niej robi swoje filmy. Jeśli pracujecie w klonie, niczego z niego nie wypychasz. Do kontaktu z autorem służą wyłącznie zgłoszenia (Issues), a ich treść pokazujesz człowiekowi przed wysłaniem.
 
 ## Co to za repozytorium
 
